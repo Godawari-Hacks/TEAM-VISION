@@ -1,0 +1,124 @@
+/* Colour gradients on top of the other style files: blue to teal on deep navy.
+   Remove this file's <link> in index.html to go back to flat colours. */
+
+:root {
+  --grad-fill: linear-gradient(120deg, #1d4ed8, #0e7490);
+  --grad-text: linear-gradient(100deg, #67e8f9, #38bdf8 45%, #3b82f6);
+  --grad-panel: linear-gradient(160deg, #0c2660, #07173a 55%, #061230);
+  --grad-edge: linear-gradient(135deg, rgba(34, 211, 238, 0.8), rgba(37, 99, 235, 0.25) 45%, rgba(34, 211, 238, 0.45));
+}
+
+/* ---------- Page ---------- */
+
+html .app {
+  background:
+    radial-gradient(ellipse 48% 520px at 76% 360px, rgba(14, 116, 144, 0.42), transparent 70%),
+    radial-gradient(ellipse 55% 640px at 100% 40px, rgba(37, 99, 235, 0.38), transparent 70%),
+    radial-gradient(ellipse 55% 600px at 0% 640px, rgba(29, 78, 216, 0.3), transparent 70%);
+  background-repeat: no-repeat;
+}
+
+html .topbar {
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.7), rgba(37, 99, 235, 0.7), transparent) 1;
+  background: linear-gradient(90deg, #081a45, #04102a 45%, #062338);
+}
+
+html .content {
+  background: linear-gradient(180deg, rgba(20, 54, 128, 0.3), transparent 60%);
+}
+
+html #about {
+  background: linear-gradient(180deg, rgba(14, 116, 144, 0.22), transparent 60%);
+}
+
+/* ---------- Coloured words ---------- */
+
+html .hero h1 span,
+html .library dt,
+html .splash-words b,
+html .splash-logo b,
+html .logo-name b {
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none; /* A shadow would show through the letters and dull them. */
+}
+
+html .page .content h1,
+html .content > h2 {
+  width: fit-content;
+  max-width: 100%;
+  background: linear-gradient(100deg, #ffffff 30%, #7dd3fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html .library dt {
+  width: fit-content;
+}
+
+/* ---------- Boxes ---------- */
+
+/* The first layer fills the box, the second shows only in the 1px border. */
+html .panel,
+html .account-card,
+html #account,
+html .chat {
+  border: 1px solid transparent;
+  background:
+    var(--grad-panel) padding-box,
+    var(--grad-edge) border-box;
+}
+
+html .recovery-kinds label:has(:checked) {
+  background: linear-gradient(120deg, #153a8f, #0b4a66);
+}
+
+html :is(.features, .trick h2) svg {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  padding: 11px;
+  border-radius: 12px;
+  background: var(--grad-fill);
+  color: #fff;
+}
+
+/* ---------- Buttons ---------- */
+
+html .primary:not(:disabled, [aria-disabled]),
+html .account-submit,
+html .chat-open,
+html .chat-send,
+html [data-account] button.account-up,
+html :is(#splash-nav, #site-nav) a.account-data {
+  background: var(--grad-fill);
+}
+
+html .tabs button[aria-selected="true"],
+html #site-nav a[aria-current] {
+  background: linear-gradient(135deg, #1e40af, #155e75);
+  border-color: #38bdf8;
+}
+
+html .hotline {
+  background: linear-gradient(135deg, #4c0519, #be123c);
+  border-color: #fb7185;
+}
+
+/* High-contrast mode drops backgrounds, so give the words their colour back. */
+@media (forced-colors: active) {
+  html .hero h1 span,
+  html .library dt,
+  html .page .content h1,
+  html .content > h2,
+  html .splash-words b,
+  html .splash-logo b,
+  html .logo-name b {
+    background: none;
+    color: CanvasText;
+  }
+}

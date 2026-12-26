@@ -1,0 +1,47 @@
+/* Every button pops up under the mouse. Loaded last, so it applies to all of them alike.
+   `transform` is used because some buttons already use `translate` to sit in the middle. */
+
+html body :is(button, a.primary, a.secondary, .enter-btn, .scan-btn, #splash-nav a, #site-nav a, .hotline, .recovery-kinds label) {
+  transition:
+    transform 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    scale 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    filter 180ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 180ms ease,
+    opacity 220ms ease;
+}
+
+input[type="file"]::file-selector-button {
+  transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 180ms ease;
+}
+
+/* Only with a real mouse: a tap on a phone would leave the button stuck up. */
+@media (hover: hover) and (pointer: fine) {
+  html body :is(button, a.primary, a.secondary, .enter-btn, .scan-btn, #splash-nav a, #site-nav a, .hotline):not(:disabled, [aria-disabled="true"]):hover {
+    transform: translateY(-3px) scale(1.04);
+    filter: brightness(1.12) drop-shadow(0 8px 10px rgba(0, 4, 16, 0.65));
+  }
+
+  /* The large help cards lift without growing. */
+  html body .recovery-kinds label:hover {
+    transform: translateY(-3px);
+    filter: drop-shadow(0 10px 14px rgba(0, 4, 16, 0.65));
+  }
+
+  input[type="file"]::file-selector-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 4, 16, 0.65);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body :is(button, a.primary, a.secondary, .enter-btn, .scan-btn, #splash-nav a, #site-nav a, .hotline, .recovery-kinds label):hover {
+    transform: none;
+  }
+
+  input[type="file"]::file-selector-button:hover {
+    transform: none;
+  }
+}

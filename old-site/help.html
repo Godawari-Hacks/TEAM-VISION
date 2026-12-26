@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" class="in-app">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#030a1c" />
+  <!-- The address and the tab name say nothing about the subject, in case someone else sees the screen. -->
+  <title>Help | ScamShield</title>
+  <meta name="description" content="Private steps for Nepal: what to do when a fake or private video of you is shared, or someone threatens to share it." />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="preload" href="./fonts/lato-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./analyzer.css?v=32" />
+  <link rel="stylesheet" href="./gradient.css?v=7" />
+  <link rel="stylesheet" href="./help.css?v=3" />
+  <link rel="stylesheet" href="./popup.css?v=2" />
+</head>
+<body>
+  <div class="app">
+    <a class="skip-link" href="#start">Skip to the steps</a>
+
+    <header class="topbar help-bar">
+      <a class="logo" href="./index.html#analyzer" aria-label="Back to ScamShield">
+        <svg class="logo-mark" viewBox="0 0 256 256" aria-hidden="true"><use href="./assets/icons.svg#scamshield-mark" /></svg>
+        <span>
+          <span class="logo-name">Scam<b>Shield</b></span>
+          <span class="logo-line">Back to the main site</span>
+        </span>
+      </a>
+      <a class="exit" id="exit" href="https://www.google.com/" rel="noreferrer"><svg aria-hidden="true"><use href="./assets/icons.svg#x-bold" /></svg>Leave this page fast</a>
+    </header>
+
+    <main>
+      <section class="help-top" id="start" aria-labelledby="help-title">
+        <div>
+          <h1 id="help-title">Help with a fake or shared private video</h1>
+          <p class="lead">This is not your fault. You do not have to prove the video is fake to get help.</p>
+          <ul class="promises">
+            <li><svg aria-hidden="true"><use href="./assets/icons.svg#lock-key-fill" /></svg><span><b>We never ask for the video.</b> There is no upload on this page.</span></li>
+            <li><svg aria-hidden="true"><use href="./assets/icons.svg#shield-check-fill" /></svg><span><b>Nothing you type is sent or saved.</b> It is gone when you close the page.</span></li>
+            <li><svg aria-hidden="true"><use href="./assets/icons.svg#x-bold" /></svg><span><b>Need to hide this page?</b> Use the white button, or press Esc twice. It does not clear your browser history.</span></li>
+          </ul>
+          <p class="danger"><svg aria-hidden="true"><use href="./assets/icons.svg#siren-fill" /></svg><span>In danger right now? Call the police on <a href="tel:100">100</a>.</span></p>
+        </div>
+
+        <form class="panel ask" id="ask" autocomplete="off" novalidate>
+          <fieldset>
+            <legend>What is happening?</legend>
+            <label><input type="radio" name="what" value="threat" />Someone threatens to share it</label>
+            <label><input type="radio" name="what" value="online" />It is already online</label>
+            <label><input type="radio" name="what" value="chats" />People pass it around in chats</label>
+            <label><input type="radio" name="what" value="scam" />My face is used to cheat others</label>
+          </fieldset>
+          <fieldset class="two">
+            <legend>How old is the person shown?</legend>
+            <label><input type="radio" name="age" value="adult" />18 or older</label>
+            <label><input type="radio" name="age" value="minor" />Under 18, or not sure</label>
+          </fieldset>
+          <p class="ask-error" id="ask-error" role="alert"></p>
+          <button class="primary" type="submit">Show my steps<svg aria-hidden="true"><use href="./assets/icons.svg#arrow-right-bold" /></svg></button>
+        </form>
+      </section>
+
+      <!-- Each step says who it is for. help.js hides the others. Without JavaScript all of them show. -->
+      <section class="content" id="steps" aria-labelledby="steps-title">
+        <h2 id="steps-title" tabindex="-1">What to do now</h2>
+        <p class="intro">Go from top to bottom. You can stop and come back at any time.</p>
+        <ol class="todo">
+          <li data-for="threat">
+            <div><h3>Do not pay, and do not send anything more</h3>
+            <p>Paying usually brings a new demand. You do not owe them an answer.</p></div>
+          </li>
+          <li data-for="threat online chats" data-age="adult">
+            <div><h3>Save proof before it disappears</h3>
+            <p>Copy the link, or write down the group and who sent it. Screenshot the account, the messages and any payment number. Note the date. Do not delete the chat yet.</p></div>
+          </li>
+          <li data-for="threat online chats" data-age="minor">
+            <div><h3>Save proof, but never the video itself</h3>
+            <p>Write down the link or group, the username and the date. Screenshot messages only if the video or photo is not showing. Nobody should save, copy or forward it, even as proof.</p></div>
+          </li>
+          <li data-for="scam">
+            <div><h3>Save proof of the fake account or advert</h3>
+            <p>Copy its link, take a screenshot, and write down the date and any payment number it gives.</p></div>
+          </li>
+          <li data-for="threat">
+            <div><h3>Then block them</h3>
+            <p>Once the proof is saved, block the account and set your own profiles to private. Tell one person you trust, so you are not alone with this.</p></div>
+          </li>
+          <li data-for="threat online chats scam">
+            <div><h3>Report it in the app</h3>
+            <p data-for="threat">Report the account that threatens you, and the messages it sent.</p>
+            <p data-for="online chats">Press Report on the post or message and choose sexual or private content. Friends can report it too, without sharing it.</p>
+            <p data-for="scam">Press Report on the account or advert and say it pretends to be you.</p></div>
+            <a class="step-link" href="#letter" data-write="app">Write my report</a>
+          </li>
+          <li data-for="threat online chats" data-age="adult">
+            <div><h3>Stop copies with StopNCII</h3>
+            <p>This free service makes a digital fingerprint of the video on your own device. The video is not sent. Facebook, Instagram, TikTok, YouTube, Snapchat and others can use it to find copies. Write down your case number and PIN.</p>
+            <p class="limit">You need the file, and the person shown must open the case. It cannot see inside most chat apps, and an edited copy can slip through.</p></div>
+            <a class="step-link" href="https://stopncii.org/create-your-case/" target="_blank" rel="noopener noreferrer">Open StopNCII</a>
+          </li>
+          <li data-for="threat online chats" data-age="minor">
+            <div><h3>Stop copies with Take It Down</h3>
+            <p>This free service for under-18s makes a digital fingerprint on your own device. The video is not sent. Facebook, Instagram, TikTok, YouTube, Snapchat and others can use it to find copies.</p>
+            <p class="limit">Use it only if the file is already on your device. Do not download it for this. The site does not say if it takes AI-made videos, so go to the police as well.</p></div>
+            <a class="step-link" href="https://takeitdown.ncmec.org/" target="_blank" rel="noopener noreferrer">Open Take It Down</a>
+          </li>
+          <li data-for="online">
+            <div><h3>Take it out of Google Search</h3>
+            <p>Google can remove real or fake sexual content of you from its results. The website itself still has it, so report it there too.</p></div>
+            <a class="step-link" href="https://support.google.com/websearch/answer/6302812" target="_blank" rel="noopener noreferrer">Open Google's guide</a>
+          </li>
+          <li data-for="scam">
+            <div><h3>Warn the people who know you</h3>
+            <p>Tell family and friends the account is fake. If anyone sent money, they should call <a href="tel:1247">1247</a> and their bank now.</p></div>
+          </li>
+          <li data-for="threat online chats scam">
+            <div><h3>Tell the police</h3>
+            <p data-age="adult">Go to the nearest police office or the Cyber Bureau in Bhotahiti, Kathmandu. If you cannot go, email the form to <a href="mailto:cyberbureau@nepalpolice.gov.np">cyberbureau@nepalpolice.gov.np</a>. Take a copy of your citizenship, national ID or passport, the links and clear screenshots.</p>
+            <p data-age="minor">Go with an adult you trust to the nearest police office or the Cyber Bureau in Bhotahiti, Kathmandu. Take a birth certificate and the links. Say the person is under 18, and ask how to hand over proof before you send anything.</p></div>
+            <div class="step-links">
+              <a class="step-link" href="#letter" data-write="police">Write my complaint</a>
+              <a class="step-link" data-for="threat online chats" href="https://cyberbureau.nepalpolice.gov.np/media/filer_public/f7/a8/f7a86316-91f8-482c-acc1-098b1be6e0a1/cyber-complaint-form_2083_02_04.pdf" target="_blank" rel="noopener noreferrer">Police form (PDF, Nepali)</a>
+              <a class="step-link" data-for="scam" href="https://cyberbureau.nepalpolice.gov.np/media/filer_public/b7/f1/b7f16a77-26c9-48a5-b4ec-ab8e005fd335/fake-or-hacked-ccb_2083_02_04.pdf" target="_blank" rel="noopener noreferrer">Police form (PDF, Nepali)</a>
+            </div>
+          </li>
+          <li data-for="threat online chats" data-age="adult">
+            <div><h3>Talk to someone today</h3>
+            <p>Women can call 1145 for free, day and night, about legal help, counselling or a safe place. If you have thoughts of hurting yourself, call <a href="tel:1166">1166</a> or go to someone you trust now.</p></div>
+            <a class="step-link" href="tel:1145">Call 1145</a>
+          </li>
+          <li data-for="threat online chats scam" data-age="minor">
+            <div><h3>Talk to someone today</h3>
+            <p>The child helpline answers every day from 8 in the morning. You are not in trouble. If you have thoughts of hurting yourself, call <a href="tel:1166">1166</a> or go to an adult you trust now.</p></div>
+            <a class="step-link" href="tel:1098">Call 1098</a>
+          </li>
+        </ol>
+      </section>
+
+      <section class="content" id="letter" aria-labelledby="letter-title">
+        <h2 id="letter-title" tabindex="-1">Write your report</h2>
+        <p class="intro">Fill in what you know. The letter writes itself, and you decide where to send it. Do not describe the video or attach it.</p>
+        <div class="letter">
+          <form id="letter-form" autocomplete="off" novalidate>
+            <div>
+              <label for="l-to">Who is it for?</label>
+              <select id="l-to">
+                <option value="app">The app or website</option>
+                <option value="police">Nepal Police Cyber Bureau</option>
+              </select>
+            </div>
+            <div>
+              <label for="l-kind">What happened?</label>
+              <select id="l-kind">
+                <option value="private">Private content of me was shared</option>
+                <option value="fake">Fake sexual content of me was shared</option>
+                <option value="threat">Someone threatens to share it</option>
+                <option value="account">My face is used to cheat others</option>
+              </select>
+            </div>
+            <div>
+              <label for="l-app">App or website</label>
+              <input id="l-app" type="text" maxlength="60" placeholder="For example TikTok" />
+            </div>
+            <div>
+              <label for="l-date">Day you first saw it</label>
+              <input id="l-date" type="date" />
+            </div>
+            <div class="wide">
+              <label for="l-user">Account or phone number that did it</label>
+              <input id="l-user" type="text" maxlength="120" spellcheck="false" autocapitalize="none" />
+            </div>
+            <div class="wide">
+              <label for="l-links">Links, one on each line</label>
+              <textarea id="l-links" rows="3" maxlength="3000" spellcheck="false" autocapitalize="none"></textarea>
+            </div>
+            <label class="check wide"><input id="l-minor" type="checkbox" />The person shown is under 18</label>
+            <button class="secondary wide" type="reset">Clear everything</button>
+          </form>
+
+          <div class="paper-side">
+            <div class="paper" id="paper" role="region" aria-label="Your letter" tabindex="0"></div>
+            <div class="paper-actions">
+              <button class="primary" type="button" id="copy">Copy the letter</button>
+              <button class="secondary" type="button" id="print">Print or save as PDF</button>
+              <p id="copied" role="status"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content" id="call" aria-labelledby="call-title">
+        <h2 id="call-title">Who you can call</h2>
+        <ul class="numbers">
+          <li><a href="tel:100">100</a><b>Police</b><span>When you are in danger</span></li>
+          <li><a href="tel:16600141516">16600141516</a><b>Cyber Bureau</b><span>Toll-free. Or <a href="tel:+97715319044">01-5319044</a>, day and night</span></li>
+          <li><a href="tel:1145">1145</a><b>Women's helpline</b><span>Free, day and night</span></li>
+          <li><a href="tel:1098">1098</a><b>Child helpline</b><span>Every day from 8 am</span></li>
+          <li><a href="tel:1166">1166</a><b>Suicide prevention</b><span>If you think about hurting yourself</span></li>
+        </ul>
+        <p class="source">Checked on 26 December 2026 against pages from the <a href="https://cyberbureau.nepalpolice.gov.np/" target="_blank" rel="noopener noreferrer">Cyber Bureau</a>, the <a href="https://nwchelpline.gov.np/" target="_blank" rel="noopener noreferrer">National Women Commission</a>, <a href="https://childhelplineinternational.org/nepal-child-helpline-nepal-1098/" target="_blank" rel="noopener noreferrer">Child Helpline International</a> and <a href="https://nepal.un.org/en/node/241003" target="_blank" rel="noopener noreferrer">UN Nepal</a>.</p>
+
+        <div class="notes">
+          <div>
+            <h3>Helping someone else?</h3>
+            <p>Believe them. Do not ask to see the video, and never forward it. Sit with them while they save proof and make the calls. Let them decide who else is told.</p>
+          </div>
+          <div>
+            <h3>What nobody can promise</h3>
+            <p>No service can remove every copy, above all in private chats. Reporting early gives the best chance. Anyone who asks for money to delete a video for certain may be a second scammer.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./help.js?v=2" defer></script>
+</body>
+</html>

@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#030a1c" />
+  <title>ScamShield: check messages and links for scams</title>
+  <meta name="description" content="Check a suspicious message, screenshot, link or video for scam warning signs and signs of AI. Scam hotline and next steps for Nepal." />
+  <meta property="og:title" content="ScamShield Scam Analyzer" />
+  <meta property="og:description" content="Paste a suspicious message or link and see the scam warning signs." />
+  <meta property="og:type" content="website" />
+  <script>
+    // Decided before the page is drawn: an address such as #recovery skips the globe and opens that page.
+    if (location.hash.length > 1 && location.hash !== "#home") {
+      document.documentElement.classList.add("in-app");
+      document.documentElement.dataset.page = location.hash.slice(1);
+    }
+  </script>
+  <link rel="preload" href="./fonts/rajdhani-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./styles.css?v=21" />
+  <link rel="stylesheet" href="./analyzer.css?v=32" />
+  <link rel="stylesheet" href="./chat.css?v=3" />
+  <link rel="stylesheet" href="./account.css?v=11" />
+  <link rel="stylesheet" href="./recovery.css?v=12" />
+  <link rel="stylesheet" href="./gradient.css?v=7" />
+  <link rel="stylesheet" href="./popup.css?v=2" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <!-- First screen: the globe. -->
+  <div class="splash" id="home">
+    <header class="splash-bar">
+      <h1 class="splash-logo">
+        <svg class="logo-mark" viewBox="0 0 256 256" aria-hidden="true"><use href="./assets/icons.svg#scamshield-mark" /></svg>
+        <span>Scam<b>Shield</b></span>
+      </h1>
+      <button class="splash-menu" type="button" aria-expanded="false" aria-controls="splash-nav" aria-label="Menu"><svg aria-hidden="true"><use href="./assets/icons.svg#list-bold" /></svg></button>
+      <nav id="splash-nav" aria-label="Main">
+        <a href="#home" aria-current="page"><svg aria-hidden="true"><use href="./assets/icons.svg#house-fill" /></svg>Home</a>
+        <a href="#features"><svg aria-hidden="true"><use href="./assets/icons.svg#shield-check-fill" /></svg>Features</a>
+        <a href="#recovery"><svg aria-hidden="true"><use href="./assets/icons.svg#handshake-fill" /></svg>Recovery</a>
+        <a href="#mentors"><svg aria-hidden="true"><use href="./assets/icons.svg#chalkboard-teacher-fill" /></svg>Mentors</a>
+        <a href="#about"><svg aria-hidden="true"><use href="./assets/icons.svg#info-fill" /></svg>About</a>
+        <div data-account></div>
+      </nav>
+      <a class="scan-btn" href="#analyzer" data-fly>Scan Now<svg aria-hidden="true"><use href="./assets/icons.svg#arrow-right-bold" /></svg></a>
+    </header>
+    <div class="splash-words">
+      <h2>
+        <span>Cyber <b>Security</b></span>
+        <span class="and">and</span>
+        <span>Digital <b>Safety</b></span>
+      </h2>
+      <p>Stay Safe. Stay Smart. Stay Secure.</p>
+    </div>
+    <a class="enter-btn" href="#analyzer" data-fly draggable="false">Enter Now<svg aria-hidden="true"><use href="./assets/icons.svg#arrow-right-bold" /></svg></a>
+    <div class="veil" aria-hidden="true"></div>
+    <canvas id="cyber-canvas" role="img" aria-label="A masked, hooded figure holding a glowing blue globe"></canvas>
+  </div>
+
+  <!-- The pages after Enter Now. The address decides which one shows, for example #recovery (see home.js). -->
+  <div class="app">
+    <a class="skip-link" href="#main">Skip to the page</a>
+
+    <header class="topbar">
+      <a class="logo" href="#home" aria-label="ScamShield home">
+        <svg class="logo-mark" viewBox="0 0 256 256" aria-hidden="true"><use href="./assets/icons.svg#scamshield-mark" /></svg>
+        <span>
+          <span class="logo-name">Scam<b>Shield</b></span>
+          <span class="logo-line">See the Threat. Stop the Risk.</span>
+        </span>
+      </a>
+
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <svg aria-hidden="true"><use href="./assets/icons.svg#list-bold" /></svg>
+      </button>
+
+      <nav id="site-nav" aria-label="Main">
+        <a href="#home"><svg aria-hidden="true"><use href="./assets/icons.svg#house-fill" /></svg>Home</a>
+        <a href="#analyzer"><svg aria-hidden="true"><use href="./assets/icons.svg#shield-check-fill" /></svg>Analyzer</a>
+        <a href="#library"><svg aria-hidden="true"><use href="./assets/icons.svg#book-open-fill" /></svg>Scam Library</a>
+        <a href="#recovery"><svg aria-hidden="true"><use href="./assets/icons.svg#handshake-fill" /></svg>Recovery</a>
+        <a href="#mentors"><svg aria-hidden="true"><use href="./assets/icons.svg#chalkboard-teacher-fill" /></svg>Mentors</a>
+        <a href="#features"><svg aria-hidden="true"><use href="./assets/icons.svg#lightning-fill" /></svg>Features</a>
+        <a href="#about"><svg aria-hidden="true"><use href="./assets/icons.svg#info-fill" /></svg>About</a>
+        <div data-account></div>
+      </nav>
+
+      <a class="hotline" href="tel:1247"><svg aria-hidden="true"><use href="./assets/icons.svg#siren-fill" /></svg>Call 1247</a>
+    </header>
+
+    <main id="main">
+      <div class="page" data-name="analyzer" data-title="Scam Analyzer">
+      <section class="hero" id="analyzer" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <h1 id="page-title" tabindex="-1">Scam <span>Analyzer</span></h1>
+          <p class="lead">Check a message, link or video for scam warning signs, free.</p>
+          <p class="sub">Messages and links are checked on your device. No result can prove that something is safe.</p>
+
+          <div class="panel checker">
+            <div class="tabs" role="tablist" aria-label="What do you want to check?">
+              <button type="button" role="tab" id="tab-message" aria-controls="pane-message" aria-selected="true"><svg aria-hidden="true"><use href="./assets/icons.svg#chat-circle-dots-fill" /></svg>Message</button>
+              <button type="button" role="tab" id="tab-link" aria-controls="pane-link" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="./assets/icons.svg#link-bold" /></svg>URL Link</button>
+              <button type="button" role="tab" id="tab-video" aria-controls="pane-video" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="./assets/icons.svg#video-camera-fill" /></svg>Video</button>
+              <button type="button" role="tab" id="tab-image" aria-controls="pane-image" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="./assets/icons.svg#image-fill" /></svg>Image</button>
+              <button type="button" role="tab" id="tab-file" aria-controls="pane-file" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="./assets/icons.svg#file-text-fill" /></svg>File</button>
+            </div>
+
+            <form id="pane-message" role="tabpanel" aria-labelledby="tab-message" novalidate>
+              <div class="field">
+                <label class="visually-hidden" for="message">Suspicious message</label>
+                <textarea id="message" maxlength="2000" rows="3" placeholder="Paste the suspicious message here…"></textarea>
+                <span class="counter" id="counter">0 / 2000</span>
+              </div>
+              <div class="actions">
+                <p class="note"><svg aria-hidden="true"><use href="./assets/icons.svg#lock-key-fill" /></svg>Nothing is uploaded</p>
+                <button class="primary" type="submit"><svg aria-hidden="true"><use href="./assets/icons.svg#magnifying-glass-bold" /></svg>Analyze Now<svg aria-hidden="true"><use href="./assets/icons.svg#arrow-right-bold" /></svg></button>
+              </div>
+            </form>
+
+            <form id="pane-link" role="tabpanel" aria-labelledby="tab-link" novalidate hidden>
+              <div class="field">
+                <label class="visually-hidden" for="link">Suspicious link</label>
+                <input id="link" type="text" inputmode="url" maxlength="2000" autocomplete="off" spellcheck="false" placeholder="Paste the link, for example www.example.com/login" />
+              </div>
+              <div class="actions">
+                <p class="note"><svg aria-hidden="true"><use href="./assets/icons.svg#lock-key-fill" /></svg>The link is never opened</p>
+                <button class="primary" type="submit"><svg aria-hidden="true"><use href="./assets/icons.svg#magnifying-glass-bold" /></svg>Analyze Now<svg aria-hidden="true"><use href="./assets/icons.svg#arrow-right-bold" /></svg></button>
+              </div>
+            </form>
+
+            <form id="pane-video" role="tabpanel" aria-labelledby="tab-video" novalidate hidden>
+              <div class="field notice">
+                <label for="video"><strong>Choose a video</strong> to check its picture for signs of AI, up to 50 MB.<span id="video-limit"></span></label>
+                <input id="video" type="file" accept="video/*,.mkv,.avi,.3gp" />
+                <label class="check"><input id="video-money" type="checkbox" />It asks for money, a code or an investment</label>
+                <label class="check" id="video-consent-row" hidden><input id="video-consent" type="checkbox" />Send this video to Resemble AI, an outside service, to be checked</label>
+              </div>
+              <div class="actions">
+                <p class="note" id="video-note"><svg aria-hidden="true"><use href="./assets/icons.svg#info-fill" /></svg><span>Not sent to any outside service</span></p>
+                <button class="primary" type="submit"><svg aria-hidden="true"><use href="./assets/icons.svg#magnifying-glass-bold" /></svg><span>Check Video</span><svg aria-hidden="true"><use href="./assets/icons.svg#arrow-right-bold" /></svg></button>
+              </div>
+            </form>
+
+            <form id="pane-image" role="tabpanel" aria-labelledby="tab-image" novalidate hidden>
+              <div class="field notice">
+                <label for="image"><strong>Choose a screenshot or photo,</strong> or paste one here. We read its English or Nepali words and look for warning signs.</label>
+                <input id="image" type="file" accept="image/jpeg,image/png,image/webp" />
+                <label class="check" id="image-ai-row" hidden><input id="image-ai" type="checkbox" />Also check if AI made this photo</label>
+                <img id="image-preview" alt="Your picture" hidden />
+                <div id="image-words-row" hidden>
+                  <label for="image-words"><strong>Words we found.</strong> Fix any mistakes, then check again.</label>
+                  <textarea id="image-words" rows="5" maxlength="6000"></textarea>
+                </div>
+              </div>
+              <div class="actions">
+                <p class="note"><svg aria-hidden="true"><use href="./assets/icons.svg#lock-key-fill" /></svg><span id="image-note">Read on your device, not uploaded</span></p>
+                <button class="primary" type="submit"><svg aria-hidden="true"><use href="./assets/icons.svg#magnifying-glass-bold" /></svg><span>Check Image</span><svg aria-hidden="true"><use href="./assets/icons.svg#arrow-right-bold" /></svg></button>
+              </div>
+            </form>
+
+            <div id="pane-file" role="tabpanel" aria-labelledby="tab-file" hidden>
+              <div class="field notice">
+                <label for="file"><strong>Choose a text or email file</strong> (.txt up to 200 KB, .eml up to 5 MB). It is read on your device.</label>
+                <input id="file" type="file" accept=".txt,.eml,text/plain,message/rfc822" />
+              </div>
+            </div>
+
+            <div class="result" id="result" aria-live="polite" hidden></div>
+          </div>
+        </div>
+
+        <div class="hero-visual" id="visual">
+          <canvas id="globe" aria-hidden="true"></canvas>
+          <svg class="big-shield" viewBox="0 0 256 256" aria-hidden="true">
+            <defs>
+              <linearGradient id="shield-gradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#22d3ee" />
+                <stop offset="0.45" stop-color="#2563eb" />
+                <stop offset="1" stop-color="#1e3a8a" />
+              </linearGradient>
+            </defs>
+            <use class="shield-body" href="./assets/icons.svg#shield-fill" fill="url(#shield-gradient)" />
+            <use class="shield-lock" href="./assets/icons.svg#lock-fill" x="68" y="58" width="120" height="120" />
+          </svg>
+          <ul class="signs" aria-label="Signs the analyzer looks for">
+            <li data-sign="code"><svg aria-hidden="true"><use href="./assets/icons.svg#key-fill" /></svg><span><b>Code request</b>Asks for OTP or PIN</span></li>
+            <li data-sign="link"><svg aria-hidden="true"><use href="./assets/icons.svg#warning-fill" /></svg><span><b>Fake link</b>Lookalike address</span></li>
+            <li data-sign="prize"><svg aria-hidden="true"><use href="./assets/icons.svg#gift-fill" /></svg><span><b>Prize message</b>Says you have won</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="lower">
+        <section class="panel history" aria-labelledby="history-title">
+          <div class="history-head">
+            <h2 id="history-title"><svg aria-hidden="true"><use href="./assets/icons.svg#clock-counter-clockwise-fill" /></svg>Recent analyses</h2>
+            <button class="text-btn" type="button" id="clear-history" hidden><svg aria-hidden="true"><use href="./assets/icons.svg#trash-fill" /></svg>Clear</button>
+          </div>
+          <p class="empty" id="history-empty">Your checks will appear here. They are saved only in this browser.</p>
+          <ul id="history-list"></ul>
+        </section>
+      </div>
+      </div>
+
+      <div class="page" data-name="library" data-title="Scam Library">
+      <section class="content" id="library" aria-labelledby="library-title">
+        <h1 id="library-title" tabindex="-1">Scam Library</h1>
+        <p class="intro">Six common scam tricks, with an example message for each.</p>
+        <ul class="tricks">
+          <li class="panel trick">
+            <h2 id="trick-otp"><svg aria-hidden="true"><use href="./assets/icons.svg#key-fill" /></svg>OTP and PIN theft</h2>
+            <figure class="trick-message">
+              <figcaption>SMS from an unknown number</figcaption>
+              <blockquote>Your eSewa account will be blocked today. Share the OTP we sent you to keep it open.</blockquote>
+            </figure>
+            <dl>
+              <div><dt>How to spot it</dt><dd>They ask for your code. A real bank or wallet never does.</dd></div>
+              <div class="trick-do"><dt>What to do</dt><dd>Never share an OTP or PIN, even if the caller knows your name.</dd></div>
+            </dl>
+            <a class="secondary" href="#analyzer" data-tab="tab-message" data-example aria-describedby="trick-otp">Test this message</a>
+          </li>
+          <li class="panel trick">
+            <h2 id="trick-link"><svg aria-hidden="true"><use href="./assets/icons.svg#link-bold" /></svg>Phishing links</h2>
+            <figure class="trick-message">
+              <figcaption>SMS from an unknown number</figcaption>
+              <blockquote>Dear customer, update your KYC now: http://esewa-verify.example/login</blockquote>
+            </figure>
+            <dl>
+              <div><dt>How to spot it</dt><dd>The link looks like a known site, but has extra words or a changed spelling.</dd></div>
+              <div class="trick-do"><dt>What to do</dt><dd>Do not tap it. Open the app or type the address yourself.</dd></div>
+            </dl>
+            <a class="secondary" href="#analyzer" data-tab="tab-message" data-example aria-describedby="trick-link">Test this message</a>
+          </li>
+          <li class="panel trick">
+            <h2 id="trick-prize"><svg aria-hidden="true"><use href="./assets/icons.svg#gift-fill" /></svg>Prize and lottery</h2>
+            <figure class="trick-message">
+              <figcaption>WhatsApp from an unknown number</figcaption>
+              <blockquote>Congratulations! You won Rs 5,00,000 in our lucky draw. Pay a processing fee of Rs 2,500 to claim it.</blockquote>
+            </figure>
+            <dl>
+              <div><dt>How to spot it</dt><dd>You “won” something you never entered, and must pay first.</dd></div>
+              <div class="trick-do"><dt>What to do</dt><dd>Pay nothing. Real prizes do not ask for money.</dd></div>
+            </dl>
+            <a class="secondary" href="#analyzer" data-tab="tab-message" data-example aria-describedby="trick-prize">Test this message</a>
+          </li>
+          <li class="panel trick">
+            <h2 id="trick-job"><svg aria-hidden="true"><use href="./assets/icons.svg#money-wavy-fill" /></svg>Fake job offers</h2>
+            <figure class="trick-message">
+              <figcaption>Telegram from an unknown number</figcaption>
+              <blockquote>Part-time job! Earn Rs 5,000 per day from home. Pay the Rs 1,000 registration fee to start.</blockquote>
+            </figure>
+            <dl>
+              <div><dt>How to spot it</dt><dd>High daily pay for easy work, then a registration or training fee.</dd></div>
+              <div class="trick-do"><dt>What to do</dt><dd>Do not pay to get a job. Call the company on its official number.</dd></div>
+            </dl>
+            <a class="secondary" href="#analyzer" data-tab="tab-message" data-example aria-describedby="trick-job">Test this message</a>
+          </li>
+          <li class="panel trick">
+            <h2 id="trick-parcel"><svg aria-hidden="true"><use href="./assets/icons.svg#file-text-fill" /></svg>Delivery and customs fees</h2>
+            <figure class="trick-message">
+              <figcaption>SMS from an unknown number</figcaption>
+              <blockquote>Your parcel is held at customs. Pay the Rs 350 delivery fee within 24 hours: http://parcel-fee.example/pay</blockquote>
+            </figure>
+            <dl>
+              <div><dt>How to spot it</dt><dd>A parcel is “held” until you pay through a link.</dd></div>
+              <div class="trick-do"><dt>What to do</dt><dd>Ask the courier on its official number. Do not use the link.</dd></div>
+            </dl>
+            <a class="secondary" href="#analyzer" data-tab="tab-message" data-example aria-describedby="trick-parcel">Test this message</a>
+          </li>
+          <li class="panel trick">
+            <h2 id="trick-family"><svg aria-hidden="true"><use href="./assets/icons.svg#phone-fill" /></svg>Relative in trouble</h2>
+            <figure class="trick-message">
+              <figcaption>WhatsApp from an unknown number</figcaption>
+              <blockquote>Hi mum, this is my new number. I am in trouble. Send Rs 20,000 now and don’t tell dad.</blockquote>
+            </figure>
+            <dl>
+              <div><dt>How to spot it</dt><dd>A new number or a familiar voice needs money fast and in secret. Voices can be copied.</dd></div>
+              <div class="trick-do"><dt>What to do</dt><dd>Hang up and call back on the number you already know.</dd></div>
+            </dl>
+            <a class="secondary" href="#analyzer" data-tab="tab-message" data-example aria-describedby="trick-family">Test this message</a>
+          </li>
+        </ul>
+        <p class="page-next">Got a message like one of these? <a class="primary" href="#analyzer">Check a message</a></p>
+      </section>
+      </div>
+
+      <div class="page" data-name="recovery" data-title="Recovery help after a scam">
+      <section class="content recovery" id="recovery" aria-labelledby="recovery-title">
+        <h1 id="recovery-title" tabindex="-1">Recovery help after a scam</h1>
+        <p class="intro">Lost money, an ID or an account? We prepare your reports and claims, send them to the right office with you, and follow up until you have an answer. This is our paid service. The first look is free.</p>
+        <p class="recovery-urgent"><svg aria-hidden="true"><use href="./assets/icons.svg#siren-fill" /></svg><span><b>Money sent today?</b> Call <a href="tel:1247">1247</a> and your bank before you write to us. Only they can stop a payment.</span></p>
+
+        <form id="recovery-form" novalidate>
+          <fieldset class="recovery-kinds">
+            <legend>What do you need help with?</legend>
+              <label><svg aria-hidden="true"><use href="./assets/icons.svg#money-wavy-fill" /></svg><span><b>Stolen money</b><span>We build your dispute for the bank or wallet, with dates, amounts and transaction IDs.</span></span><input type="radio" name="kind" value="money" checked /></label>
+              <label><svg aria-hidden="true"><use href="./assets/icons.svg#identification-card-fill" /></svg><span><b>ID and online accounts</b><span>We help you win back hacked accounts, report fake profiles and report a misused ID.</span></span><input type="radio" name="kind" value="identity" /></label>
+              <label><svg aria-hidden="true"><use href="./assets/icons.svg#bank-fill" /></svg><span><b>Bank account</b><span>We help you secure a taken-over account and prepare the papers to unblock a frozen one.</span></span><input type="radio" name="kind" value="bank" /></label>
+              <label><svg aria-hidden="true"><use href="./assets/icons.svg#scales-fill" /></svg><span><b>Compensation</b><span>We put your losses and evidence into a claim. Court work goes to a licensed lawyer.</span></span><input type="radio" name="kind" value="compensation" /></label>
+          </fieldset>
+
+          <div class="panel recovery-fields">
+            <h2>Tell us what happened</h2>
+            <div>
+              <label for="recovery-details">Your story</label>
+              <p class="recovery-hint" id="recovery-hint"></p>
+              <textarea id="recovery-details" name="details" rows="5" maxlength="2000" aria-describedby="recovery-hint recovery-secret recovery-details-error"></textarea>
+              <p class="recovery-error" id="recovery-details-error"></p>
+            </div>
+            <div>
+              <label for="recovery-amount">Amount lost in rupees <small>(optional)</small></label>
+              <input id="recovery-amount" name="amount" type="text" inputmode="numeric" maxlength="16" autocomplete="off" aria-describedby="recovery-amount-error" />
+              <p class="recovery-error" id="recovery-amount-error"></p>
+            </div>
+            <div class="recovery-pair">
+              <div>
+                <label for="recovery-name">Your name</label>
+                <input id="recovery-name" name="name" type="text" maxlength="60" autocomplete="name" aria-describedby="recovery-name-error" />
+                <p class="recovery-error" id="recovery-name-error"></p>
+              </div>
+              <div>
+                <label for="recovery-contact">Phone or email</label>
+                <input id="recovery-contact" name="contact" type="text" maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="recovery-contact-error" />
+                <p class="recovery-error" id="recovery-contact-error"></p>
+              </div>
+            </div>
+            <div>
+              <label class="check"><input id="recovery-agree" name="agree" type="checkbox" aria-describedby="recovery-agree-error" />ScamShield may keep these details to work on my request</label>
+              <p class="recovery-error" id="recovery-agree-error"></p>
+            </div>
+            <p class="note" id="recovery-secret"><svg aria-hidden="true"><use href="./assets/icons.svg#lock-key-fill" /></svg>Never write an OTP, PIN, password or card number here.</p>
+            <p class="request-message" id="recovery-message" role="alert"></p>
+            <button class="primary" type="submit">Ask for a free first look</button>
+          </div>
+        </form>
+
+        <div class="panel request-done" id="recovery-done" tabindex="-1" aria-labelledby="recovery-done-title" hidden>
+          <h2 id="recovery-done-title">We have your request</h2>
+          <p>Your case number is <b class="request-code" id="recovery-code"></b>. Write it down.</p>
+          <p>We will reply to the phone or email you gave, and we will always say this number first. If someone calls about your case without it, do not trust them.</p>
+          <p id="recovery-removed" hidden>Your text had a code or a long number in it, so we removed it before saving.</p>
+          <button class="secondary" type="button" id="recovery-again">Send another request</button>
+        </div>
+
+        <div class="recovery-terms">
+          <div>
+            <h2>What you pay</h2>
+            <ol>
+              <li><b>First look: free</b>We read your case and tell you honestly if we can help.</li>
+              <li><b>Then one fixed price, in writing</b>You see the price and the work it covers before you decide.</li>
+              <li><b>Pay after the work</b>You pay when the agreed work is done, never before we start.</li>
+            </ol>
+          </div>
+          <div>
+            <h2>What we will never do</h2>
+            <ul>
+              <li><b>Promise your money back</b>The bank, the police or a court decides that. Anyone who promises it is lying.</li>
+              <li><b>Ask for your OTP, PIN or password</b>We also never ask to control your phone or computer.</li>
+              <li><b>Contact you first</b>Scammers often return as “recovery agents”. We only reply to people who wrote to us.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <div class="page" data-name="mentors" data-title="Hire a mentor">
+      <section class="content recovery" id="mentors" aria-labelledby="mentors-title">
+        <h1 id="mentors-title" tabindex="-1">Hire a mentor</h1>
+        <p class="intro">Learn to stay safe online with one person who guides you. Choose a mentor and pay with eSewa.</p>
+
+        <form id="mentor-form" novalidate>
+          <fieldset class="recovery-kinds mentor-people">
+            <legend>1. Choose a mentor</legend>
+            <p class="mentor-example"><svg aria-hidden="true"><use href="./assets/icons.svg#info-fill" /></svg><span>These four profiles are examples. The people in the photos are models, not our mentors. We are still choosing our mentors. Pick the topic you want, and we tell you who will teach you.</span></p>
+            <label><img src="./assets/mentor-wallets.webp" alt="" width="96" height="96" loading="lazy" /><span><b>Anisha <small class="tag">Example</small></b><span class="mentor-topic">Wallets and banking</span><span>Use eSewa, Khalti and mobile banking without falling for OTP tricks.</span></span><input type="radio" name="mentor" value="wallets" checked /></label>
+            <label><img src="./assets/mentor-accounts.webp" alt="" width="96" height="96" loading="lazy" /><span><b>Rohan <small class="tag">Example</small></b><span class="mentor-topic">Social media accounts</span><span>Strong passwords, two-step verification and privacy settings, done together.</span></span><input type="radio" name="mentor" value="accounts" /></label>
+            <label><img src="./assets/mentor-family.webp" alt="" width="96" height="96" loading="lazy" /><span><b>Maya <small class="tag">Example</small></b><span class="mentor-topic">Family safety</span><span>A simple phone safety plan for your parents and children.</span></span><input type="radio" name="mentor" value="family" /></label>
+            <label><img src="./assets/mentor-career.webp" alt="" width="96" height="96" loading="lazy" /><span><b>Bikash <small class="tag">Example</small></b><span class="mentor-topic">Learning cyber security</span><span>First steps for students who want to study or work in this field.</span></span><input type="radio" name="mentor" value="career" /></label>
+          </fieldset>
+
+          <fieldset class="recovery-kinds mentor-plans">
+            <legend>2. Choose how much help</legend>
+            <label><span><b>Quick call</b><span>30 minutes, one question</span><strong>Rs 299</strong></span><input type="radio" name="plan" value="call" data-price="299" /></label>
+            <label><span><b>Full session</b><span>1 hour, step by step</span><strong>Rs 799</strong></span><input type="radio" name="plan" value="session" data-price="799" checked /></label>
+            <label><span><b>One month</b><span>4 sessions, with a plan to follow</span><strong>Rs 1,999</strong></span><input type="radio" name="plan" value="month" data-price="1999" /></label>
+          </fieldset>
+
+          <div class="panel recovery-fields mentor-fields">
+            <h2>3. Tell us when</h2>
+            <div class="recovery-pair">
+              <div>
+                <label for="mentor-day">Day</label>
+                <input id="mentor-day" name="day" type="date" aria-describedby="mentor-day-error" />
+                <p class="recovery-error" id="mentor-day-error"></p>
+              </div>
+              <div>
+                <label for="mentor-time">Time</label>
+                <select id="mentor-time" name="time" aria-describedby="mentor-time-error">
+                  <option value="morning">Morning, 7 to 11</option>
+                  <option value="day">Daytime, 11 to 4</option>
+                  <option value="evening" selected>Evening, 4 to 8</option>
+                </select>
+                <p class="recovery-error" id="mentor-time-error"></p>
+              </div>
+            </div>
+            <div>
+              <label for="mentor-details">What do you want to learn?</label>
+              <textarea id="mentor-details" name="details" rows="3" maxlength="1000" aria-describedby="mentor-secret mentor-details-error"></textarea>
+              <p class="recovery-error" id="mentor-details-error"></p>
+            </div>
+            <div class="recovery-pair">
+              <div>
+                <label for="mentor-name">Your name</label>
+                <input id="mentor-name" name="name" type="text" maxlength="60" autocomplete="name" aria-describedby="mentor-name-error" />
+                <p class="recovery-error" id="mentor-name-error"></p>
+              </div>
+              <div>
+                <label for="mentor-contact">Phone or email</label>
+                <input id="mentor-contact" name="contact" type="text" maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="mentor-contact-error" />
+                <p class="recovery-error" id="mentor-contact-error"></p>
+              </div>
+            </div>
+            <div>
+              <label class="check"><input id="mentor-agree" name="agree" type="checkbox" aria-describedby="mentor-agree-error" />ScamShield may keep these details to arrange my booking</label>
+              <p class="recovery-error" id="mentor-agree-error"></p>
+            </div>
+            <p class="note" id="mentor-secret"><svg aria-hidden="true"><use href="./assets/icons.svg#lock-key-fill" /></svg>Never write an OTP, PIN or password here. Under 18? Book together with a parent.</p>
+            <p class="mentor-total" aria-live="polite"><span id="mentor-choice"></span><b id="mentor-price"></b></p>
+            <p class="request-message" id="mentor-message" role="alert"></p>
+            <button class="primary" type="submit">Pay now with eSewa</button>
+          </div>
+        </form>
+
+        <div class="panel request-done" id="mentor-done" tabindex="-1" aria-labelledby="mentor-done-title" hidden>
+          <h2 id="mentor-done-title">Your booking is saved</h2>
+          <p>Your booking number is <b class="request-code" id="mentor-code"></b>. Write it down.</p>
+          <p>After you pay, we contact you to confirm the time and your mentor, and we will always say this number first. If someone asks for money without it, do not pay.</p>
+          <p id="mentor-removed" hidden>Your text had a code or a long number in it, so we removed it before saving.</p>
+
+          <form class="mentor-pay recovery-fields" id="mentor-pay" novalidate hidden>
+            <h3 id="mentor-pay-title" tabindex="-1">Pay <span id="mentor-pay-price"></span> with eSewa</h3>
+            <p>If we cannot give you a mentor, we return the full price.</p>
+            <ol>
+              <li>Open your eSewa app and choose <b>Send Money</b>.</li>
+              <li>Send exactly <b id="mentor-pay-amount"></b> to this eSewa number:
+                <span class="mentor-esewa"><b id="mentor-esewa">9815304368</b><button class="secondary" type="button" id="mentor-copy">Copy number</button></span>
+              </li>
+              <li>Write <b id="mentor-pay-code"></b> in the remarks.</li>
+              <li>Come back here and enter the transaction code from your eSewa receipt.</li>
+            </ol>
+            <div>
+              <label for="mentor-proof">eSewa transaction code</label>
+              <input id="mentor-proof" name="proof" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="mentor-pay-safe mentor-proof-error" />
+              <p class="recovery-error" id="mentor-proof-error"></p>
+            </div>
+            <p class="note" id="mentor-pay-safe"><svg aria-hidden="true"><use href="./assets/icons.svg#lock-key-fill" /></svg>Pay only inside your own eSewa app. We never ask for your eSewa PIN, password or OTP.</p>
+            <p class="request-message" id="mentor-pay-message" role="alert"></p>
+            <button class="primary" type="submit">I have paid</button>
+          </form>
+
+          <p class="mentor-thanks" id="mentor-thanks" tabindex="-1" hidden>Thank you. We will look for your payment in eSewa, then contact you to confirm your time.</p>
+          <button class="secondary" type="button" id="mentor-again">Book another time</button>
+        </div>
+
+        <div class="recovery-terms">
+          <div>
+            <h2>How paying works</h2>
+            <ol>
+              <li><b>Fill in the form</b>You get a booking number and our eSewa number.</li>
+              <li><b>Pay with eSewa</b>Pay only the price you see here, then enter the transaction code from your receipt.</li>
+              <li><b>Get your money back</b>If you paid and we cannot give you a mentor, we return the full price.</li>
+            </ol>
+          </div>
+          <div>
+            <h2>What a mentor will never do</h2>
+            <ul>
+              <li><b>Ask for your OTP, PIN or password</b>You type them yourself, and nobody needs to see them.</li>
+              <li><b>Control your phone or computer</b>A mentor explains. You do the steps.</li>
+              <li><b>Ask for extra money</b>If anyone does, stop and tell us.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <div class="page" data-name="features" data-title="Features">
+      <section class="content" id="features" aria-labelledby="features-title">
+        <h1 id="features-title" tabindex="-1">What ScamShield can do</h1>
+        <p class="intro">Choose a tool to open its page.</p>
+        <ul class="features">
+          <li><svg aria-hidden="true"><use href="./assets/icons.svg#chat-circle-dots-fill" /></svg><div><h2><a href="#analyzer" data-tab="tab-message">Message and link check</a></h2><p>Paste a message or an address and see each warning sign we find. It stays on your device.</p></div></li>
+          <li><svg aria-hidden="true"><use href="./assets/icons.svg#video-camera-fill" /></svg><div><h2><a href="#analyzer" data-tab="tab-video">Video and photo check</a></h2><p>Looks for signs that AI made the picture, and reads the words in a screenshot.</p></div></li>
+          <li><svg aria-hidden="true"><use href="./assets/icons.svg#book-open-fill" /></svg><div><h2><a href="#library">Scam Library</a></h2><p>Six common tricks and the sign that gives each one away.</p></div></li>
+          <li><svg aria-hidden="true"><use href="./assets/icons.svg#lock-key-fill" /></svg><div><h2><a href="./help.html">Private help</a></h2><p>Steps for your case if someone shares a fake or private video of you.</p></div></li>
+          <li><svg aria-hidden="true"><use href="./assets/icons.svg#handshake-fill" /></svg><div><h2><a href="#recovery">Recovery help</a></h2><p>We prepare your reports and claims with you. This is paid, and the first look is free.</p></div></li>
+          <li><svg aria-hidden="true"><use href="./assets/icons.svg#chalkboard-teacher-fill" /></svg><div><h2><a href="#mentors">Hire a mentor</a></h2><p>Book a person to teach you online safety, from Rs 299. Pay with eSewa.</p></div></li>
+          <li><svg aria-hidden="true"><use href="./assets/icons.svg#chat-circle-dots-fill" /></svg><div><h2>Chat assistant</h2><p>Ask a question or paste a message. The Ask for help button is on every page here.</p></div></li>
+          <li><svg aria-hidden="true"><use href="./assets/icons.svg#shield-check-fill" /></svg><div><h2>Browser protection</h2><p>Our browser extension shows a red warning before a fake wallet or bank site opens. It is new and not in the browser stores yet.</p></div></li>
+        </ul>
+      </section>
+      </div>
+
+      <div class="page" data-name="about" data-title="About ScamShield">
+      <section class="content" id="about" aria-labelledby="about-title">
+        <div class="about-split">
+          <div>
+            <h1 id="about-title" tabindex="-1">About ScamShield</h1>
+            <p class="intro">ScamShield is an early project that helps people in Nepal spot scams and act fast after one.</p>
+            <dl class="library">
+              <div><dt>Messages and links</dt><dd>We check them against a list of known warning signs.</dd></div>
+              <div><dt>Videos</dt><dd>An AI detector looks for AI-made pictures. It does not check the voice.</dd></div>
+              <div><dt>Mistakes</dt><dd>Both checks can be wrong. A face swapped onto a real video is the hardest to catch.</dd></div>
+              <div id="contact"><dt>Contact</dt><dd class="contact-ways"><a href="mailto:bistasuman820@gmail.com"><svg aria-hidden="true"><use href="./assets/icons.svg#envelope-simple-fill" /></svg>bistasuman820@gmail.com</a><a href="tel:+9779815304368"><svg aria-hidden="true"><use href="./assets/icons.svg#phone-fill" /></svg>9815304368</a></dd></div>
+            </dl>
+          </div>
+        <aside class="nepal">
+          <svg class="chip" viewBox="0 0 600 410" role="img" aria-label="Messages, links, emails, videos, images and files run along circuit lines into the ScamShield chip">
+            <g class="chip-spare"><path d="M270 125V82L238 50V24" /><path d="M300 125V36" /><path d="M330 125V82L362 50V24" /><path d="M270 275V318L238 350V376" /><path d="M300 275V364" /><path d="M330 275V318L362 350V376" /><circle cx="238" cy="24" r="6" /><circle cx="300" cy="36" r="6" /><circle cx="362" cy="24" r="6" /><circle cx="238" cy="376" r="6" /><circle cx="300" cy="364" r="6" /><circle cx="362" cy="376" r="6" /></g>
+            <g class="chip-wires"><path d="M114 70H118L208 160H225" pathLength="100" /><path d="M114 200H225" pathLength="100" /><path d="M114 330H118L208 240H225" pathLength="100" /><path d="M486 70H482L392 160H375" pathLength="100" /><path d="M486 200H375" pathLength="100" /><path d="M486 330H482L392 240H375" pathLength="100" /></g>
+            <g class="chip-pulses"><path d="M114 70H118L208 160H225" pathLength="100" /><path d="M114 200H225" pathLength="100" /><path d="M114 330H118L208 240H225" pathLength="100" /><path d="M486 70H482L392 160H375" pathLength="100" /><path d="M486 200H375" pathLength="100" /><path d="M486 330H482L392 240H375" pathLength="100" /></g>
+            <rect class="chip-body" x="225" y="125" width="150" height="150" rx="22" />
+            <rect class="chip-core" x="243" y="143" width="114" height="114" rx="14" />
+            <use href="./assets/icons.svg#scamshield-mark" x="256" y="155" width="88" height="88" />
+            <g class="chip-nodes">
+              <g><rect x="46" y="36" width="68" height="68" rx="16" /><use href="./assets/icons.svg#chat-circle-dots-fill" x="63" y="53" width="34" height="34" /><text x="80" y="127">Message</text></g>
+              <g><rect x="46" y="166" width="68" height="68" rx="16" /><use href="./assets/icons.svg#link-bold" x="63" y="183" width="34" height="34" /><text x="80" y="257">Link</text></g>
+              <g><rect x="46" y="296" width="68" height="68" rx="16" /><use href="./assets/icons.svg#envelope-simple-fill" x="63" y="313" width="34" height="34" /><text x="80" y="387">Email</text></g>
+              <g><rect x="486" y="36" width="68" height="68" rx="16" /><use href="./assets/icons.svg#video-camera-fill" x="503" y="53" width="34" height="34" /><text x="520" y="127">Video</text></g>
+              <g><rect x="486" y="166" width="68" height="68" rx="16" /><use href="./assets/icons.svg#image-fill" x="503" y="183" width="34" height="34" /><text x="520" y="257">Image</text></g>
+              <g><rect x="486" y="296" width="68" height="68" rx="16" /><use href="./assets/icons.svg#file-text-fill" x="503" y="313" width="34" height="34" /><text x="520" y="387">File</text></g>
+            </g>
+          </svg>
+          <div>
+            <img class="flag" src="./assets/np.svg" width="48" height="36" alt="Flag of Nepal" />
+            <h2>A Safer Nepal Together</h2>
+            <p>Fight cybercrime. Report online fraud on <a href="tel:1247">1247</a>.</p>
+          </div>
+        </aside>
+        </div>
+      </section>
+      </div>
+
+      <div class="page" data-name="admin" data-title="Admin">
+      <section class="content" id="admin" aria-labelledby="admin-title" hidden>
+        <div class="admin-head" id="owner">
+          <div>
+            <h1 id="admin-title" tabindex="-1">Admin</h1>
+            <p class="intro">Every request, payment and account. Only you can open this page.</p>
+          </div>
+          <button class="secondary" type="button" id="admin-refresh">Refresh</button>
+        </div>
+        <dl class="admin-sums" id="admin-sums"></dl>
+        <div class="admin-split">
+          <div class="admin-views" id="admin-views" role="group" aria-label="Choose what to see"></div>
+          <div class="panel admin-panel">
+            <h2 id="admin-view" tabindex="-1"></h2>
+            <p class="admin-message" id="admin-message" role="status"></p>
+            <div id="admin-list"></div>
+          </div>
+        </div>
+      </section>
+      <section class="content owner-closed">
+        <h1 tabindex="-1">Admin</h1>
+        <p class="intro">Only the owner account can open this page. Log in with it first.</p>
+      </section>
+      </div>
+    </main>
+
+    <footer>
+      <p class="footer-contact">Contact: <a href="mailto:bistasuman820@gmail.com">bistasuman820@gmail.com</a> or <a href="tel:+9779815304368">9815304368</a></p>
+    </footer>
+
+    <button class="chat-open" id="chat-open" type="button" aria-expanded="false" aria-controls="chat"><svg aria-hidden="true"><use href="./assets/icons.svg#chat-circle-dots-fill" /></svg>Ask for help</button>
+    <section class="chat" id="chat" aria-labelledby="chat-title" hidden>
+      <div class="chat-head">
+        <div>
+          <h2 id="chat-title">ScamShield assistant</h2>
+          <p id="chat-kind">Guided answers, not AI</p>
+        </div>
+        <button type="button" id="chat-close" aria-label="Close chat"><svg aria-hidden="true"><use href="./assets/icons.svg#x-bold" /></svg></button>
+      </div>
+      <div id="chat-log" role="log" aria-label="Chat messages" tabindex="0"></div>
+      <form id="chat-form">
+        <label class="visually-hidden" for="chat-input">Your question or a suspicious message</label>
+        <textarea id="chat-input" rows="1" maxlength="2000" placeholder="Ask, or paste a message"></textarea>
+        <button class="chat-send" type="submit" aria-label="Send"><svg aria-hidden="true"><use href="./assets/icons.svg#arrow-right-bold" /></svg></button>
+      </form>
+    </section>
+  </div>
+
+  <!-- Log in and Sign up, opened from either screen. -->
+  <dialog id="account" aria-labelledby="account-title">
+    <form id="account-form" novalidate>
+      <div class="account-head">
+        <h2 id="account-title">Log in</h2>
+        <button type="button" id="account-close" aria-label="Close"><svg aria-hidden="true"><use href="./assets/icons.svg#x-bold" /></svg></button>
+      </div>
+      <div class="account-row" id="account-name-row" hidden>
+        <label for="account-name">Name</label>
+        <input id="account-name" name="name" type="text" maxlength="60" autocomplete="name" aria-describedby="account-name-error" disabled />
+        <p class="account-error" id="account-name-error"></p>
+      </div>
+      <div class="account-row">
+        <label for="account-email">Email</label>
+        <input id="account-email" name="email" type="email" maxlength="254" autocomplete="email" spellcheck="false" autocapitalize="none" aria-describedby="account-email-error" />
+        <p class="account-error" id="account-email-error"></p>
+      </div>
+      <div class="account-row">
+        <label for="account-password">Password</label>
+        <div class="account-password">
+          <input id="account-password" name="password" type="password" maxlength="200" autocomplete="current-password" aria-describedby="account-password-error account-hint" />
+          <button type="button" id="account-show" aria-label="Show password">Show</button>
+        </div>
+        <p class="account-error" id="account-password-error"></p>
+        <p id="account-hint" hidden>At least 8 characters. Do not reuse your email or bank password.</p>
+      </div>
+      <p id="account-message" role="alert"></p>
+      <button class="account-submit" type="submit">Log in</button>
+      <p id="account-notice" hidden>ScamShield saves your name, email and a scrambled copy of your password. You can also check messages without an account.</p>
+      <p class="account-swap"><span>New here?</span> <button type="button" id="account-swap">Sign up</button></p>
+    </form>
+  </dialog>
+
+  <script src="./home.js?v=8" defer></script>
+  <script src="./account.js?v=3" defer></script>
+  <script src="./recovery.js?v=8" defer></script>
+  <script src="./extension/rules.js?v=2" defer></script>
+  <script src="./email.js?v=1" defer></script>
+  <script src="./analyzer.js?v=15" defer></script>
+  <script src="./image.js?v=6" defer></script>
+  <script src="./chat.js?v=13" defer></script>
+  <script type="module" src="./scene.js?v=10"></script>
+  <script type="module" src="./hero-globe.js?v=5"></script>
+</body>
+</html>

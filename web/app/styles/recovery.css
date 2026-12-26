@@ -1,0 +1,646 @@
+/* Recovery help and mentor bookings: choices, request form, price and rules. Colours come from analyzer.css. */
+
+.recovery-urgent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+  padding: 14px 18px;
+  border: 1px solid #e11d48;
+  border-radius: var(--radius);
+  background: #2a0b1c;
+}
+
+.recovery-urgent svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--red);
+}
+
+.recovery-urgent a {
+  font-weight: 700;
+}
+
+#recovery-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+}
+
+#recovery-form[hidden] {
+  display: none;
+}
+
+/* The four choices share the height of the form beside them. */
+.recovery-kinds {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.recovery-kinds legend {
+  margin-bottom: 12px;
+}
+
+.recovery-kinds legend,
+.recovery h2,
+#admin h2 {
+  padding: 0;
+  font-size: 1.5625rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.recovery-kinds label {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 22px;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(7, 23, 58, 0.6);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.recovery-kinds label:has(:checked) {
+  border-color: #60a5fa;
+  background: #0b2b6e;
+}
+
+.recovery-kinds label:has(:focus-visible) {
+  outline: 3px solid #f0f9ff;
+  outline-offset: 3px;
+}
+
+.recovery-kinds svg {
+  width: 36px;
+  height: 36px;
+  color: var(--cyan);
+}
+
+.recovery-kinds b {
+  display: block;
+  font-size: 1.25rem;
+}
+
+.recovery-kinds span span {
+  text-wrap: balance;
+  color: #c4d4ee;
+}
+
+.recovery-kinds input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  outline: none;
+  accent-color: #60a5fa;
+}
+
+.recovery-fields {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+}
+
+.recovery-fields label:not(.check) {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.recovery-fields label small {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.recovery-fields :is(textarea, select, input:not([type="checkbox"])) {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid #4a78c9;
+  border-radius: 12px;
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.recovery-fields textarea {
+  display: block;
+  min-height: 132px;
+  resize: vertical;
+}
+
+.recovery-fields [aria-invalid] {
+  border-color: var(--red);
+}
+
+.recovery-hint {
+  margin-bottom: 8px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.recovery-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.recovery-error,
+.request-message {
+  color: var(--red);
+}
+
+.recovery-error:not(:empty) {
+  margin-top: 6px;
+}
+
+.request-message:empty {
+  display: none;
+}
+
+.request-done {
+  max-width: 640px;
+  padding: 24px;
+}
+
+.request-done p {
+  margin-top: 10px;
+}
+
+.request-code {
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+  color: var(--cyan);
+}
+
+.recovery-terms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  margin-top: 44px;
+}
+
+.recovery-terms ol,
+.recovery-terms ul {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recovery-terms li {
+  padding: 14px 0;
+  border-top: 1px solid rgba(56, 130, 246, 0.3);
+}
+
+.recovery-terms li b {
+  display: block;
+}
+
+/* ---------- Mentors ---------- */
+
+#mentor-form {
+  display: grid;
+  gap: 36px;
+}
+
+.mentor-people {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: auto;
+}
+
+.mentor-plans {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.mentor-people label {
+  grid-template-columns: 96px minmax(0, 1fr) 22px;
+}
+
+.mentor-people img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.mentor-example {
+  display: flex;
+  grid-column: 1 / -1;
+  margin: 0 0 4px;
+  align-items: center;
+  gap: 12px;
+  color: #c4d4ee;
+}
+
+.mentor-example svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.recovery-kinds .tag {
+  margin-left: 6px;
+  color: var(--amber);
+  vertical-align: 2px;
+}
+
+.recovery-kinds .mentor-topic {
+  display: block;
+  font-weight: 700;
+  color: var(--text);
+}
+
+#mentor-form .mentor-plans label {
+  grid-template-columns: minmax(0, 1fr) 22px;
+}
+
+.mentor-plans strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--cyan);
+}
+
+.mentor-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.mentor-total b {
+  font-size: 1.5rem;
+}
+
+#mentor-pay {
+  margin: 20px 0 8px;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.mentor-pay h3 {
+  font-size: 1.4375rem;
+}
+
+.mentor-pay ol {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 1.6em;
+  list-style: decimal;
+}
+
+.mentor-pay li::marker {
+  font-weight: 700;
+  color: var(--cyan);
+}
+
+.mentor-esewa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 8px;
+}
+
+.mentor-esewa b {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: var(--cyan);
+}
+
+.mentor-esewa button {
+  margin: 0;
+}
+
+.request-done .mentor-pay p {
+  margin-top: 0;
+}
+
+.request-done .mentor-pay .recovery-error:not(:empty) {
+  margin-top: 8px;
+}
+
+.request-done .mentor-thanks {
+  margin: 16px 0 8px;
+  font-weight: 700;
+}
+
+/* ---------- Requests, for the owner ---------- */
+
+.admin-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0 24px;
+  margin-bottom: 28px;
+}
+
+.admin-head .intro {
+  margin-bottom: 0;
+}
+
+#admin-title:focus,
+#admin-view:focus {
+  outline: none;
+}
+
+.admin-sums {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 32px;
+  border-block: 1px solid var(--line);
+}
+
+.admin-sums div {
+  padding: 16px 20px;
+}
+
+.admin-sums div:first-child {
+  padding-left: 0;
+}
+
+.admin-sums div + div {
+  border-left: 1px solid var(--line);
+}
+
+.admin-sums dt {
+  color: #c4d4ee;
+}
+
+.admin-sums dd {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-split {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.admin-views {
+  display: grid;
+  gap: 4px;
+}
+
+.admin-views button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: none;
+  font-weight: 700;
+  text-align: left;
+  transition: background-color 150ms ease;
+}
+
+.admin-views .is-part {
+  padding-left: 32px;
+  font-weight: 400;
+  color: #c4d4ee;
+}
+
+.admin-views [aria-pressed="true"] {
+  border-color: #3b82f6;
+  background: #0b2b6e;
+  color: var(--text);
+}
+
+.admin-views span {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: #c4d4ee;
+}
+
+.admin-panel {
+  padding: 24px;
+}
+
+.admin-message:empty {
+  display: none;
+}
+
+.admin-message {
+  margin-top: 8px;
+  color: var(--green);
+}
+
+.admin-empty {
+  margin-top: 8px;
+  color: #c4d4ee;
+}
+
+#admin-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-table {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+}
+
+.admin-table :is(th, td) {
+  padding: 12px 16px 12px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.admin-table th {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: #c4d4ee;
+}
+
+.admin-table .admin-code {
+  overflow-wrap: break-word;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.admin-table small {
+  display: block;
+  font-size: 0.9375rem;
+  color: #c4d4ee;
+}
+
+.admin-table .admin-money {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.case {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.case[data-status="closed"] > :not(.case-tools) {
+  opacity: 0.7;
+}
+
+.case h3 {
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.case-facts {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.case h3 a {
+  color: var(--cyan);
+}
+
+.case-details {
+  max-width: 75ch;
+  margin: 8px 0 12px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.case-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-panel select {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #4a78c9;
+  border-radius: 10px;
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .admin-views button:hover {
+    background: #0b2b6e;
+  }
+
+  .recovery-kinds label:hover {
+    border-color: #3b82f6;
+  }
+}
+
+@media (max-width: 1199px) {
+  /* Each payment becomes its own block, with the column name in front of every value. */
+  .admin-table :is(tbody, tr, td) {
+    display: block;
+  }
+
+  .admin-table thead {
+    display: none;
+  }
+
+  .admin-table tr {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .admin-table td {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    align-items: center;
+    padding: 4px 0;
+    border: 0;
+  }
+
+  .admin-table td::before {
+    content: attr(data-label);
+    font-size: 0.9375rem;
+    color: #c4d4ee;
+  }
+}
+
+@media (max-width: 899px) {
+  .admin-sums,
+  .admin-views {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-sums div:nth-child(n) {
+    padding: 14px 0;
+    border-left: 0;
+  }
+
+  .admin-sums div:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .admin-views .is-part {
+    padding-left: 14px;
+  }
+
+  #recovery-form,
+  .mentor-people,
+  .mentor-plans,
+  .recovery-terms,
+  .admin-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .recovery-fields,
+  .request-done,
+  .admin-panel {
+    padding: 18px 16px;
+  }
+
+  .recovery-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .recovery-kinds label {
+    grid-template-columns: 32px minmax(0, 1fr) 22px;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .mentor-people label {
+    grid-template-columns: 72px minmax(0, 1fr) 22px;
+    align-items: start;
+  }
+
+  .recovery-kinds svg {
+    width: 30px;
+    height: 30px;
+  }
+}

@@ -1,0 +1,425 @@
+/* Log in and Sign up: top bar buttons and the window they open. Colours come from analyzer.css. */
+
+[data-account] {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+}
+
+[data-account] button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background: none;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    background-color 150ms ease,
+    scale 150ms var(--ease-out);
+}
+
+[data-account] .account-up {
+  border-color: #60a5fa;
+  background: var(--blue);
+}
+
+[data-account] button:active,
+.account-submit:active {  -+
+  scale: 0.97;
+}
+
+.splash .account-in,
+.splash .account-up {
+  min-height: 48px;
+  padding: 0 14px;
+  font-weight: 600;
+}
+
+.splash .account-up {
+  padding: 0 20px;
+}
+
+/* ---------- Logged in: the name button and its card ---------- */
+
+[data-account] .account-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px 0 5px;
+  border-color: #3b82f6;
+  background: rgba(3, 17, 48, 0.7);
+}
+
+.splash [data-account] .account-chip {
+  min-height: 48px;
+  font-weight: 600;
+}
+
+.account-picture {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #2f8bff, #1741c4);
+  box-shadow: inset 0 0 0 1px rgba(191, 224, 255, 0.45);
+  color: #fff;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* The button grows with the name. Only a very long single word is shortened; the card shows it all. */
+.account-first {
+  max-width: 7.5em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+
+.account-rest {
+  display: none;
+}
+
+.account-chip svg {
+  flex: none;
+  width: 0.875em;
+  height: 0.875em;
+  color: #93c5fd;
+  transition: rotate 150ms var(--ease-out);
+}
+
+.account-chip[aria-expanded="true"] svg {
+  rotate: 180deg;
+}
+
+.account-card {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  display: none;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px 12px;
+  width: 300px;
+  padding: 16px;
+  border: 1px solid #3b82f6;
+  border-radius: 20px;
+  background: var(--panel);
+  box-shadow: 0 18px 50px rgba(0, 4, 16, 0.75);
+  transform-origin: top right;
+  transition:
+    opacity 150ms var(--ease-out),
+    transform 150ms var(--ease-out);
+}
+
+.account-chip[aria-expanded="true"] + .account-card {
+  display: grid;
+}
+
+@starting-style {
+  .account-chip[aria-expanded="true"] + .account-card {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.account-card .account-picture {
+  width: 44px;
+  height: 44px;
+  font-size: 1.25rem;
+}
+
+.account-name,
+.account-email {
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+
+.account-name {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.account-email {
+  margin-top: 2px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+:is(#splash-nav, #site-nav) .account-data {
+  display: grid;
+  grid-column: 1 / -1;
+  place-items: center;
+  min-height: 44px;
+  border: 1px solid #60a5fa;
+  border-radius: 12px;
+  background: var(--blue);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+[data-account] .account-out {
+  grid-column: 1 / -1;
+  border-color: #3b82f6;
+  border-radius: 12px;
+}
+
+@media (min-width: 1440px) {
+  .account-first {
+    max-width: 14em;
+  }
+
+  .account-rest {
+    display: inline;
+  }
+}
+
+/* ---------- Window ---------- */
+
+#account {
+  width: min(420px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #3b82f6;
+  border-radius: 20px;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 24px 70px rgba(0, 4, 16, 0.8);
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+#account::backdrop {
+  background: rgba(1, 6, 20, 0.72);
+}
+
+@starting-style {
+  #account[open] {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+#account-form {
+  display: grid;
+  gap: 16px;
+  padding: 20px 24px 24px;
+}
+
+.account-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.account-head h2 {
+  font-size: 1.5rem;
+}
+
+#account-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+}
+
+.account-row label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.account-row input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid #4a78c9;
+  border-radius: 12px;
+  background: var(--field);
+  color: var(--text);
+}
+
+.account-row input[aria-invalid] {
+  border-color: var(--red);
+}
+
+.account-password {
+  position: relative;
+}
+
+.account-password input {
+  padding-right: 76px;
+}
+
+#account-show {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  min-width: 64px;
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #93c5fd;
+}
+
+#account-hint,
+#account-notice {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+#account-hint {
+  margin-top: 6px;
+}
+
+.account-error,
+#account-message {
+  color: var(--red);
+}
+
+.account-error:not(:empty) {
+  margin-top: 6px;
+}
+
+#account-message:empty {
+  display: none;
+}
+
+.account-submit {
+  min-height: 50px;
+  border: 1px solid #60a5fa;
+  border-radius: 12px;
+  background: var(--blue);
+  font-weight: 700;
+  transition:
+    background-color 150ms ease,
+    scale 150ms var(--ease-out);
+}
+
+.account-submit:disabled {
+  opacity: 0.7;
+}
+
+.account-swap {
+  text-align: center;
+  color: var(--muted);
+}
+
+#account-swap {
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-account] button:hover,
+  #account-close:hover,
+  #account-show:hover {
+    background: #0b2b6e;
+  }
+
+  [data-account] .account-up:hover,
+  .account-submit:not(:disabled):hover {
+    background: #2563eb;
+  }
+}
+
+/* Inside the opened menu on smaller screens, the two buttons share a row. */
+@media (max-width: 1379px) {
+  #site-nav [data-account] {
+    margin-top: 8px;
+  }
+
+  #site-nav [data-account] button {
+    flex: 1;
+    border-color: #3b82f6;
+  }
+}
+
+@media (max-width: 1199px) {
+  .splash [data-account] {
+    padding-top: 8px;
+  }
+
+  .splash [data-account] button {
+    flex: 1;
+    border-color: #3b82f6;
+  }
+}
+
+/* The analyzer's bar is at its tightest just before it turns into a menu. */
+@media (min-width: 1380px) and (max-width: 1599px) {
+  #site-nav .account-first {
+    max-width: 7em;
+  }
+}
+
+@media (min-width: 1380px) and (max-width: 1535px) {
+  #site-nav .account-first {
+    max-width: 5em;
+  }
+}
+
+/* In those menus the card is part of the list, without a button to open it. */
+@media (max-width: 1379px) {
+  #site-nav .account-chip {
+    display: none;
+  }
+
+  #site-nav .account-chip + .account-card {
+    position: static;
+    display: grid;
+    width: 100%;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 1199px) {
+  .splash .account-chip {
+    display: none;
+  }
+
+  .splash .account-chip + .account-card {
+    position: static;
+    display: grid;
+    width: 260px;
+    max-width: 100%;
+    padding: 12px;
+    border-radius: 16px;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #account {
+    transition: opacity 150ms ease;
+  }
+
+  @starting-style {
+    #account[open],
+    .account-chip[aria-expanded="true"] + .account-card {
+      transform: none;
+    }
+  }
+}

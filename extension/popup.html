@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>ScamShield check</title>
+  <link rel="icon" href="icons/32.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="popup">
+  <header>
+    <h1 class="brand"><img src="icons/mark.svg" alt="" width="28" height="28" />ScamShield</h1>
+    <label class="switch"><span id="switch-text">Protection on</span><input type="checkbox" role="switch" id="on" checked /></label>
+  </header>
+
+  <main>
+    <section id="site" aria-labelledby="site-title">
+      <h2 id="site-title">This website</h2>
+      <div class="result" id="site-result"></div>
+    </section>
+
+    <form id="check">
+      <label for="text">Check a message or link</label>
+      <textarea id="text" rows="4" maxlength="5000" placeholder="Paste it here"></textarea>
+      <button class="main-button" type="submit">Check it</button>
+    </form>
+    <div class="result" id="result" role="status"></div>
+    <p class="note">Checked on this computer. Nothing is sent to us.</p>
+  </main>
+  <script src="rules.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

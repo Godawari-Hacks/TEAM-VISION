@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>Warning from ScamShield</title>
+  <link rel="icon" href="icons/32.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="warning">
+  <main>
+    <p class="brand"><img src="icons/mark.svg" alt="" width="32" height="32" />ScamShield</p>
+    <h1 id="title" tabindex="-1">Stop. This website has strong scam signs.</h1>
+    <p class="address" id="address"></p>
+
+    <h2>Why we stopped it</h2>
+    <ul id="reasons"></ul>
+    <p>Do not type a password, OTP or PIN there. If you already did, call <a href="tel:1247">1247</a> and your bank now.</p>
+
+    <div class="actions">
+      <button class="main-button" id="close" type="button">Close this page</button>
+      <a class="line-button" id="real" hidden></a>
+    </div>
+
+    <details>
+      <summary>I know this website and trust it</summary>
+      <p>ScamShield can be wrong. If you are sure about this address, you can open it until you close the browser.</p>
+      <button class="line-button" id="open" type="button">Open it anyway</button>
+    </details>
+  </main>
+  <script src="rules.js"></script>
+  <script src="warning.js"></script>
+</body>
+</html>

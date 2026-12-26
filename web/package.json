@@ -1,0 +1,17 @@
+{
+  "name": "scamshield-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "rules": "node scripts/copy-rules.mjs",
+    "dev": "npm run rules && next dev",
+    "build": "npm run rules && next build"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.170.0"
+  }
+}

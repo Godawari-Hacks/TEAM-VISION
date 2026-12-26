@@ -1,0 +1,267 @@
+/* ScamShield helper chat. Colours come from analyzer.css. */
+
+.chat-open {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 22px;
+  border: 1px solid #60a5fa;
+  border-radius: 999px;
+  background: var(--blue);
+  box-shadow: 0 12px 28px rgba(0, 4, 16, 0.6);
+  font-weight: 700;
+  transition:
+    background-color 150ms ease,
+    scale 150ms var(--ease-out);
+}
+
+.chat-open:active {
+  scale: 0.97;
+}
+
+.chat {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 64px);
+  z-index: 16;
+  display: flex;
+  flex-direction: column;
+  width: 384px;
+  height: min(580px, calc(100dvh - 104px));
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid #3b82f6;
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(0, 4, 16, 0.75);
+  transform-origin: bottom right;
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+
+@starting-style {
+  .chat {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+.chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 8px 8px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.chat-head h2 {
+  font-size: 1.0625rem;
+}
+
+.chat-head p {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.chat-head button,
+.chat-send {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: none;
+}
+
+#chat-log {
+  position: relative;
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.chat-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.bubble {
+  max-width: 92%;
+  padding: 10px 14px;
+  border-radius: 4px 14px 14px 14px;
+  background: #0d2658;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.chat-row.you {
+  align-items: flex-end;
+}
+
+.you .bubble {
+  max-width: 85%;
+  border-radius: 14px 4px 14px 14px;
+  background: var(--blue);
+  white-space: pre-line;
+}
+
+.bubble > * + * {
+  margin-top: 8px;
+}
+
+.bubble ol,
+.bubble ul {
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.bubble ol {
+  list-style: decimal;
+}
+
+.bubble li + li {
+  margin-top: 4px;
+}
+
+/* While the AI writes: the words fade gently, so the wait does not look frozen. */
+.waiting .bubble {
+  color: var(--muted);
+  animation: chat-waiting 900ms ease-in-out infinite alternate;
+}
+
+@keyframes chat-waiting {
+  to {
+    opacity: 0.5;
+  }
+}
+
+.chat-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.bubble[data-level="high"] {
+  background: #3b0a1c;
+}
+
+.bubble[data-level="high"] .chat-title {
+  color: var(--red);
+}
+
+.bubble[data-level="caution"] .chat-title {
+  color: var(--amber);
+}
+
+.chat-call {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid #e11d48;
+  border-radius: 999px;
+  background: #3b0a1c;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.chips button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #3b82f6;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+#chat-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid var(--line);
+}
+
+#chat-form textarea {
+  flex: 1;
+  min-height: 44px;
+  max-height: 120px;
+  padding: 9px 14px;
+  field-sizing: content;
+  resize: none;
+  outline-offset: 0;
+}
+
+.chat-send {
+  border-color: #60a5fa;
+  background: var(--blue);
+}
+
+/* Room so the chat button never covers the last line of the page. */
+.app footer {
+  padding-bottom: 96px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chat-open:hover,
+  .chat-send:hover {
+    background: #2563eb;
+  }
+
+  .chips button:hover,
+  .chat-head button:hover {
+    background: #0b2b6e;
+  }
+}
+
+@media (max-width: 599px) {
+  .chat-open {
+    right: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  .chat {
+    inset: 8px 8px max(8px, env(safe-area-inset-bottom));
+    width: auto;
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat {
+    transition: opacity 150ms ease;
+  }
+
+  @starting-style {
+    .chat {
+      transform: none;
+    }
+  }
+
+  .chat-open {
+    transition: background-color 150ms ease;
+  }
+
+  .waiting .bubble {
+    animation: none;
+  }
+}
