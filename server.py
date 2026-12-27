@@ -43,6 +43,7 @@ COOKIE = "scamshield_session"
 ROOT = Path(__file__).resolve().parent
 SITE = (ROOT / "web" / "out").resolve()  # Only files in here can be opened, so .env and the scripts stay private.
 PORT = int(os.environ.get("PORT", 5500))
+PUBLIC_HOST = os.environ.get("PUBLIC_HOST", "").lower()  # The address on the internet, set by online.py.
 
 # Each Resemble check costs money, so these limits protect your balance.
 MAX_SECONDS = 15
@@ -343,9 +344,10 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         if self.new_cookie is not None:
             age = accounts.STAY_LOGGED_IN if self.new_cookie else 0
-            # HttpOnly: scripts cannot read it. Add "; Secure" once the site runs on https.
+            # HttpOnly: scripts cannot read it. Secure: it is only ever sent over https.
+            secure = "; Secure" if self.is_public() else ""
             self.send_header(
-                "Set-Cookie", f"{COOKIE}={self.new_cookie}; Path=/; Max-Age={age}; HttpOnly; SameSite=Lax"
+                "Set-Cookie", f"{COOKIE}={self.new_cookie}; Path=/; Max-Age={age}; HttpOnly; SameSite=Lax{secure}"
             )
         self.end_headers()
         self.wfile.write(body)
@@ -395,13 +397,22 @@ class Handler(SimpleHTTPRequestHandler):
         except StorageError as error:
             self.no_database(error)
 
+    def is_public(self):
+        """True when the visitor came over the internet, through the tunnel that online.py opens."""
+        return bool(PUBLIC_HOST) and (self.headers.get("Host") or "").lower() == PUBLIC_HOST
+
+    def visitor(self):
+        """The visitor's own address. Through the tunnel everyone seems to be this computer, so Cloudflare tells it."""
+        return (self.is_public() and self.headers.get("CF-Connecting-IP")) or self.client_address[0]
+
     def is_ours(self):
         """True when the request comes from our own pages and not from another website."""
         hosts = (f"127.0.0.1:{PORT}", f"localhost:{PORT}")
+        origins = [f"https://{PUBLIC_HOST}"] if self.is_public() else [f"http://{host}" for host in hosts]
         origin = self.headers.get("Origin")
         return (
-            self.headers.get("Host") in hosts
-            and origin in (None, *(f"http://{host}" for host in hosts))
+            (self.is_public() or self.headers.get("Host") in hosts)
+            and origin in (None, *origins)
             and self.headers.get("Sec-Fetch-Site") in (None, "same-origin", "none")
         )
 
@@ -438,9 +449,9 @@ class Handler(SimpleHTTPRequestHandler):
             "/api/signup": lambda: self.handle_account(accounts.sign_up),
             "/api/login": lambda: self.handle_account(accounts.log_in),
             "/api/logout": self.handle_logout,
-            "/api/case": lambda: cases.add(self.read_json(16 * 1024), self.client_address[0]),
-            "/api/mentor": lambda: cases.book(self.read_json(16 * 1024), self.client_address[0]),
-            "/api/mentor-paid": lambda: cases.paid(self.read_json(4096), self.client_address[0]),
+            "/api/case": lambda: cases.add(self.read_json(16 * 1024), self.visitor()),
+            "/api/mentor": lambda: cases.book(self.read_json(16 * 1024), self.visitor()),
+            "/api/mentor-paid": lambda: cases.paid(self.read_json(4096), self.visitor()),
             "/api/case-change": lambda: cases.change(self.read_json(4096), self.session()),
         }
         if self.path not in actions:
@@ -480,7 +491,7 @@ class Handler(SimpleHTTPRequestHandler):
         return found.value if found else ""
 
     def handle_account(self, action):
-        user, token = action(self.read_json(4096), self.client_address[0])
+        user, token = action(self.read_json(4096), self.visitor())
         accounts.log_out(self.session())
         self.new_cookie = token
         return {"user": user}
@@ -498,7 +509,7 @@ class Handler(SimpleHTTPRequestHandler):
         body = self.read_json(MAX_CHAT_BYTES)
         try:
             messages = chatbot.clean_history(body.get("messages") if isinstance(body, dict) else None)
-            visitor_questions.use_one(self.client_address[0])
+            visitor_questions.use_one(self.visitor())
             chat_questions.use_one()
             return {"answer": chatbot.ask(messages, key)}
         except ValueError as error:
@@ -518,7 +529,7 @@ class Handler(SimpleHTTPRequestHandler):
     def check_upload(self, most, too_big, check):
         """Read one upload and check it, unless this visitor or everyone together already sent too much."""
         try:
-            visitor_checks.use_one(self.client_address[0])
+            visitor_checks.use_one(self.visitor())
         except accounts.AccountError:
             self.skip_body(most)
             raise CheckError("You have checked many files. Please wait 15 minutes and try again.", 429) from None
